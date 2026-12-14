@@ -237,7 +237,7 @@ body.adm #admBar{display:flex}
 .panel .top{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .panel .top h3{font-size:28px;margin-right:auto}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 20px 0}
-.tabs button{border:0;background:transparent;min-height:42px;padding:0 14px;border-bottom:2px solid transparent;cursor:pointer;color:var(--mute);white-space:nowrap}
+.tabs button{flex-shrink:0;border:0;background:transparent;min-height:42px;padding:0 14px;border-bottom:2px solid transparent;cursor:pointer;color:var(--mute);white-space:nowrap}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--lime)}
 .pbody{padding:20px;display:grid;gap:16px}
 label.f{display:grid;gap:6px;font-size:14px;color:var(--mute)}
@@ -261,7 +261,31 @@ td.ok{color:var(--lime)}td.bad{color:#f19a8a}
 .sum{display:flex;flex-wrap:wrap;gap:8px}
 .sum span{background:var(--bg3);border-radius:999px;padding:4px 12px;font-size:14px}
 .msg{font-size:14px;color:var(--sage);min-height:20px;margin:0}
-@media(max-width:700px){.pf{grid-template-columns:1fr 1fr}.pf label:first-child{grid-column:1/-1}}
+dialog.panel[open]{display:flex;flex-direction:column;overflow:hidden}
+#pcont{overflow-y:auto;flex:1;min-height:0;overscroll-behavior:contain}
+.tabs{scrollbar-width:none;flex-shrink:0}.tabs::-webkit-scrollbar{display:none}
+textarea.inp{min-height:64px;resize:vertical;font-family:inherit;line-height:1.35}
+@media(max-width:700px){
+ .pf{grid-template-columns:1fr 1fr}.pf label:first-child{grid-column:1/-1}
+ .panel{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+ .panel .top{padding:12px 16px}.panel .top h3{font-size:24px}
+ .tabs{padding:6px 6px 0;gap:0}.tabs button{padding:0 8px;font-size:14px}
+ .pbody{padding:16px;gap:14px}
+ .scroll table thead{display:none}
+ .scroll table tr{display:grid;grid-template-columns:22px auto minmax(0,1fr) auto;column-gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+ .scroll table td{border:0;padding:0}
+ .scroll table td:nth-child(1){grid-row:span 2}
+ .scroll table td:nth-child(2){font-weight:600;grid-column:2/4}
+ .scroll table td:nth-child(3){grid-column:2;grid-row:2;color:var(--mute);font-size:14px}
+ .scroll table td:nth-child(4){grid-column:3;grid-row:2;color:var(--mute);font-size:14px;padding-left:10px}
+ .scroll table td:nth-child(5){grid-column:4;grid-row:1;white-space:nowrap}
+ .scroll table td[colspan]{grid-column:2/-1;grid-row:1/span 2;font-weight:400;padding:0}
+ .gf{grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}.gf img{width:64px;height:80px}
+ #admBar{display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ body.adm #admBar{display:grid;grid-template-columns:repeat(4,1fr)}
+ #admBar .st{grid-column:1/-1;margin:0;font-size:13px}
+ #admBar .btn{width:100%;padding:0 6px}
+}
 </style>
 <div id="admBar">
   <span class="st" id="admSt">Modo ADM</span>
@@ -285,9 +309,8 @@ td.ok{color:var(--lime)}td.bad{color:#f19a8a}
 <dialog id="painel" class="panel">
   <div class="top"><h3>Painel</h3><button class="x" data-close aria-label="Fechar">×</button></div>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-t="lista" aria-selected="true">Colar lista</button>
-    <button role="tab" data-t="pecas">Lâminas</button>
-    <button role="tab" data-t="serie">Série e data</button>
+    <button role="tab" data-t="pecas" aria-selected="true">Lâminas</button>
+    <button role="tab" data-t="serie">Série</button>
     <button role="tab" data-t="gal">Galeria</button>
     <button role="tab" data-t="cfg">Contato</button>
   </div>
@@ -344,7 +367,7 @@ const prontas=se=>{const d=parseLocal(se.abre);if(!d)return '';const h=new Date(
 const specs=x=>[x.aco,(x.comp&&x.alt)?`${x.comp} × ${x.alt} mm`:''].filter(Boolean).join(' · ');
 const plural=(n,a,b)=>n+' '+(n===1?a:b);
 function wa(text){const n=(S().cfg.whats||'').replace(/\D/g,'');return `https://wa.me/${n}?text=${encodeURIComponent(text)}`}
-const msgPeca=(x,se)=>`Olá, Raphael! Tenho interesse na lâmina ${x.nome} ${x.aco} ${x.comp}x${x.alt}mm da ${se.nome}. Podemos conversar sobre o cabo?`;
+const msgPeca=(x,se)=>`Olá, Raphael! Tenho interesse na lâmina ${x.nome} ${x.aco} ${x.comp}x${x.alt}mm da ${se.nome}.`;
 const ST={disp:'Disponível',vend:'Vendida'};
 
 /* desenho vetorial (img/faca.svg) girado para o fio ficar na horizontal; coordenadas do proprio SVG */
@@ -443,7 +466,7 @@ function novaSerie(rows,nome,abre,levar){
 }
 
 /* panel */
-let tab='lista',parsed=null,colado='';
+let tab='pecas',parsed=null,colado='';
 function renderPainel(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   const s=S(),se=s.serie,el=$('#pcont');
@@ -471,7 +494,7 @@ function renderPainel(){
     ${se.pecas.map(x=>`<div class="box"><div class="pf"><label>Modelo<input data-e="nome" data-id="${x.id}" value="${esc(x.nome)}" placeholder="ex.: Gyuto"></label><label>Aço<select data-e="aco" data-id="${x.id}">${[...new Set(['14c28n','52100',x.aco].filter(Boolean))].map(a=>`<option value="${esc(a)}"${a===x.aco?' selected':''}>${esc(a)}</option>`).join('')}</select></label><label>Comprimento (mm)<input inputmode="numeric" data-e="comp" data-id="${x.id}" value="${x.comp||''}" placeholder="ex.: 210"></label><label>Altura (mm)<input inputmode="numeric" data-e="alt" data-id="${x.id}" value="${x.alt||''}" placeholder="ex.: 58"></label><label>Valor (R$)<input inputmode="decimal" data-e="preco" data-id="${x.id}" value="${x.preco||''}" placeholder="ex.: 1940"></label></div>
       <div class="pacts"><div class="seg">${Object.keys(ST).map(k=>`<button data-s="${k}" data-id="${x.id}" aria-pressed="${x.status===k}">${ST[k]}</button>`).join('')}</div>
       <button class="btn mini" data-mv="-1" data-id="${x.id}" aria-label="Subir">↑</button><button class="btn mini" data-mv="1" data-id="${x.id}" aria-label="Descer">↓</button>
-      <button class="btn mini" data-rm="${x.id}">Excluir</button></div></div>`).join('')||'<p class="mute">Nenhuma lâmina. Use “Colar lista”.</p>'}
+      <button class="btn mini" data-rm="${x.id}">Excluir</button></div></div>`).join('')||'<p class="mute">Nenhuma lâmina. Use “+ Adicionar lâmina”.</p>'}
     <button class="btn" id="addP" style="justify-self:start">+ Adicionar lâmina</button></div>`;
   } else if(tab==='serie'){
     el.innerHTML=`<div class="pbody"><label class="f">Nome da série<input id="sNome" value="${esc(se.nome)}"></label>
@@ -481,7 +504,7 @@ function renderPainel(){
   } else if(tab==='gal'){
     el.innerHTML=`<div class="pbody"><p class="mute" style="margin:0">Fotos de facas prontas, para o comprador ver combinações de lâmina e cabo.</p>
     <label class="btn sage" style="justify-self:start">+ Adicionar fotos<input type="file" accept="image/*" multiple hidden id="gUp"></label>
-    ${s.galeria.map(g=>`<div class="gf"><img src="${esc(g.foto)}" alt=""><div><input class="inp" aria-label="Legenda" placeholder="Legenda: modelo, aço, medida, madeira do cabo" data-gl="${g.id}" value="${esc(g.leg)}">
+    ${s.galeria.map(g=>`<div class="gf"><img src="${esc(g.foto)}" alt=""><div><textarea class="inp" rows="2" aria-label="Legenda" placeholder="Legenda: modelo, aço, medida, madeira do cabo" data-gl="${g.id}">${esc(g.leg)}</textarea>
       <div class="pacts"><button class="btn mini" data-gm="-1" data-id="${g.id}" aria-label="Subir">↑</button><button class="btn mini" data-gm="1" data-id="${g.id}" aria-label="Descer">↓</button><button class="btn mini" data-gr="${g.id}">Remover</button></div></div></div>`).join('')}</div>`;
   } else {
     const c=s.cfg;
