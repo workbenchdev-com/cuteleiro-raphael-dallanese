@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#161715;--bg2:#1e1f1c;--bg3:#272924;--line:#363832;--ink:#eceae2;--mute:#a9aa9e;--sage:#b9c4aa;--sage2:#93a084;--deep:#1c2219;--lime:#d8f26e;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--script:'Pinyon Script','Snell Roundhand',cursive}
+:root{color-scheme:dark;--bg:#161715;--bg2:#1e1f1c;--bg3:#272924;--line:#363832;--ink:#eceae2;--mute:#a9aa9e;--sage:#bbcea0;--sage2:#93a084;--deep:#1c2219;--lime:#bbcea0;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--script:'Pinyon Script','Snell Roundhand',cursive}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
@@ -77,9 +77,9 @@ header .btn{min-height:40px}
       <p>Forjadas em São Francisco Xavier, SP.</p>
       <div class="row"><a class="btn pri" id="heroBtn" href="#serie">Ver a lista</a></div>
     </div>
-    <figure class="hcar"><img src="img/fio.jpg" alt="Cuteleiro conferindo o fio de uma lâmina contra a luz" style="object-position:50% 50%"><figcaption>Foto: @juliano_lamb</figcaption></figure>
+    <figure class="hcar"><img src="img/fio.jpg" alt="Cuteleiro conferindo o fio de uma lâmina contra a luz" style="object-position:50% 50%"></figure>
   </div>
-  <figure><img src="img/forja-retrato.jpg" alt="Homem de barba olhando um gyuto com textura de forja que segura com as duas mãos"><figcaption>Foto: @juliano_lamb</figcaption></figure>
+  <figure><img src="img/forja-retrato.jpg" alt="Homem de barba olhando um gyuto com textura de forja que segura com as duas mãos"></figure>
 </section>
 
 <style>
@@ -372,7 +372,7 @@ const ST={disp:'Disponível',vend:'Vendida'};
 
 /* desenho vetorial (img/faca.svg) girado para o fio ficar na horizontal; coordenadas do proprio SVG */
 function medidas(){
-  const hx=228,ey=789,tx=686.5,sy=684,c='#b9c4aa',lx=hx+14,ly=ey+26;
+  const hx=228,ey=789,tx=686.5,sy=684,c='#bbcea0',lx=hx+14,ly=ey+26;
   return `<svg viewBox="-8 628 712 226" role="img" aria-label="Desenho do gyuto com 225 mm de fio, do calcanhar até a ponta, e 55 mm de altura no calcanhar">
    <g transform="rotate(-23.32 ${hx} ${ey})"><image href="img/faca.svg" x="48" y="548" width="620" height="442"/></g>
    <path d="M${lx} ${sy}V${ey}M${lx-7} ${sy}h14M${lx-7} ${ey}h14" stroke="#161715" stroke-opacity=".7" stroke-width="6" fill="none" stroke-linecap="round"/>
