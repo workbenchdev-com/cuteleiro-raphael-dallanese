@@ -50,36 +50,41 @@ header .btn{min-height:40px}
 
 <style>
 #topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(88vh,820px);border-bottom:1px solid var(--line)}
-#topo .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+#topo .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4vh,48px)}
+#topo .intro{display:flex;flex-direction:column;gap:22px}
+.hcar{position:relative;margin:0;border-radius:18px;overflow:hidden;background:var(--bg2);aspect-ratio:3/2;max-width:560px;width:100%}
+.hcar figcaption{position:absolute;right:12px;top:12px;background:rgba(22,23,21,.78);padding:4px 10px;border-radius:999px;font-size:12px}
+.hcar img{width:100%;height:100%;object-fit:cover}
+@media(min-width:821px){#topo{height:calc(100vh - 51px);min-height:620px;max-height:900px;grid-template-rows:100%}#topo .txt{display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,60%);align-content:stretch;min-height:0;padding-block:clamp(32px,5vh,64px)}#topo .intro{grid-row:2}.hcar{grid-row:3;aspect-ratio:auto;height:100%;min-height:0;max-width:none}}
 #topo h1{font-size:clamp(42px,5.6vw,76px);font-weight:500}
 #topo p{font-size:18px;max-width:34em;color:var(--mute);margin:0}
-#topo figure{margin:0;position:relative;background:#2b2a26}
-#topo figure img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+#topo>figure{margin:0;position:relative;background:#2b2a26}
+#topo>figure img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 #topo figcaption{position:absolute;right:16px;top:16px;background:rgba(22,23,21,.78);padding:6px 12px;border-radius:999px;font-size:13px}
 .status{border:1px solid var(--line);background:var(--bg2);border-radius:18px;padding:18px 20px;display:grid;gap:12px;max-width:470px}
 .status .k{font-size:14px;color:var(--mute)}
 .status .v{font-family:var(--serif);font-size:30px;line-height:1.1}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:middle}
 .dot.off{background:var(--mute)}
-.cd{display:flex;gap:10px}
-.cd div{background:var(--bg3);border-radius:12px;padding:8px 0;text-align:center;flex:1}
-.cd b{display:block;font-family:var(--serif);font-size:32px;line-height:1}
-.cd span{font-size:13px;color:var(--mute)}
+.status .pr{font-size:15px;color:var(--lime)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:820px){#topo{grid-template-columns:1fr}#topo figure{order:-1;height:52vh}#topo figure img{object-position:50% 72%}}
+@media(max-width:820px){#topo{grid-template-columns:1fr}#topo>figure{order:-1;height:52vh}#topo>figure img{object-position:50% 72%}#topo .txt{position:relative;min-height:58vh;justify-content:flex-end;overflow:hidden}#topo .intro{position:relative;z-index:1}#topo .intro p{color:var(--ink)}.hcar{position:absolute;inset:0;max-width:none;aspect-ratio:auto;border-radius:0}.hcar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,23,21,.35) 0%,rgba(22,23,21,.55) 45%,rgba(22,23,21,.92) 100%)}.hcar figcaption{z-index:1}}
 </style>
 <section id="topo">
   <div class="txt">
-    <h1>Facas de cozinha feitas à mão</h1>
-    <p>Forjadas em São Francisco Xavier, SP.</p>
-    <div class="status" id="status"></div>
+    <div class="intro">
+      <h1>Facas de cozinha feitas à mão</h1>
+      <p>Forjadas em São Francisco Xavier, SP.</p>
+      <div class="row"><a class="btn pri" id="heroBtn" href="#serie">Ver a lista</a></div>
+    </div>
+    <figure class="hcar"><img src="img/fio.jpg" alt="Cuteleiro conferindo o fio de uma lâmina contra a luz" style="object-position:50% 50%"><figcaption>Foto: @juliano_lamb</figcaption></figure>
   </div>
   <figure><img src="img/forja-retrato.jpg" alt="Homem de barba olhando um gyuto com textura de forja que segura com as duas mãos"><figcaption>Foto: @juliano_lamb</figcaption></figure>
 </section>
 
 <style>
-#serie .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}
-#serie .head p{margin:8px 0 0;color:var(--mute)}
+#serie .head{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:22px}
+#serie .head .status{width:100%;max-width:470px}
 .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:28px}
 .passos div{background:var(--bg2);padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
 .passos b{font-family:var(--serif);font-size:34px;line-height:1;color:var(--sage);grid-row:span 2}
@@ -108,7 +113,8 @@ body.adm .adm-q{display:flex}
 <section class="band" id="serie">
   <div class="wrap">
     <div class="head">
-      <div><h2 id="serieNome">Série atual</h2><p id="serieInfo"></p></div>
+      <h2 id="serieNome">Série atual</h2>
+      <div class="status" id="status"></div>
     </div>
     <div class="passos">
       <div><b>1</b><strong>Escolha a lâmina</strong><span>Modelo, aço e medida na lista abaixo.</span></div>
@@ -133,10 +139,10 @@ body.adm .adm-q{display:flex}
   <div class="wrap">
     <div>
       <h2>Como ler as medidas</h2>
-      <p>Na lista, cada lâmina vem com dois números em milímetros. Exemplo: Gyuto 14c28n 210 × 58 mm.</p>
+      <p>Na lista, cada lâmina vem com dois números em milímetros. Exemplo: Gyuto 14c28n 225 × 55 mm.</p>
       <dl>
-        <dt>210</dt><dd>comprimento do fio, do calcanhar até a ponta</dd>
-        <dt>58</dt><dd>altura da lâmina no calcanhar, junto ao cabo</dd>
+        <dt>225</dt><dd>comprimento do fio, do calcanhar até a ponta</dd>
+        <dt>55</dt><dd>altura da lâmina no calcanhar, junto ao cabo</dd>
         <dt>14c28n</dt><dd>o aço da lâmina</dd>
       </dl>
     </div>
@@ -213,28 +219,15 @@ body.adm .adm-q{display:flex}
     <div>
       <h2>Raphael Dall'Anese</h2>
       <p>Raphael começou na cutelaria em 2018, como hobby. Hoje faz facas de cozinha em estilo japonês na serra de São Francisco Xavier, em séries pequenas, acompanhando cada faca do começo ao fim: da forja à caixa.</p>
-      <p class="note">Texto provisório, a completar com a história dele.</p>
     </div>
   </div>
 </section>
 
 <style>
-#aviso{text-align:center}
-#aviso h2{margin-bottom:14px}
-#aviso p{color:var(--mute);max-width:34em;margin:0 auto 24px}
-#aviso .row{justify-content:center}
 footer{padding:28px max(5vw,16px) 40px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .mark{font-size:26px}
 footer button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:10px 0;font-size:14px}
 </style>
-<section class="band" id="aviso">
-  <h2>Quer saber da próxima série?</h2>
-  <p>As séries têm data marcada. Entre na lista de transmissão do WhatsApp para receber o aviso no dia.</p>
-  <div class="row">
-    <a class="btn pri" id="avisoWa" href="#" target="_blank" rel="noopener">Entrar na lista pelo WhatsApp</a>
-    <a class="btn" id="avisoIg" href="https://www.instagram.com/raphael.dallanese/" target="_blank" rel="noopener">Instagram</a>
-  </div>
-</section>
 <footer>
   <span class="mark">Raphael Dall'Anese</span>
   <span>São Francisco Xavier, SP</span>
@@ -270,14 +263,15 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);verti
 th{color:var(--mute);font-weight:500;font-size:14px}
 td.ok{color:var(--lime)}td.bad{color:#f19a8a}
 .pf{display:grid;grid-template-columns:2fr 1fr .8fr .8fr 1fr;gap:8px}
-.pf input{min-height:40px;padding:6px 10px}
+.pf label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.pf input,.pf select{background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:6px 10px;width:100%;color:var(--ink);font-size:15px}
 .pacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
 .gf{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;align-items:center}
 .gf img{width:80px;height:96px;object-fit:cover;border-radius:10px}
 .sum{display:flex;flex-wrap:wrap;gap:8px}
 .sum span{background:var(--bg3);border-radius:999px;padding:4px 12px;font-size:14px}
 .msg{font-size:14px;color:var(--sage);min-height:20px;margin:0}
-@media(max-width:700px){.pf{grid-template-columns:1fr 1fr}.pf input:first-child{grid-column:1/-1}}
+@media(max-width:700px){.pf{grid-template-columns:1fr 1fr}.pf label:first-child{grid-column:1/-1}}
 </style>
 <div id="admBar">
   <span class="st" id="admSt">Modo ADM</span>
@@ -320,8 +314,8 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const p=(nome,aco,comp,alt,preco,status='disp')=>({id:uid(),nome,aco,comp,alt,preco,status});
 
 const SEED={
-  cfg:{whats:'',insta:'raphael.dallanese',lista:'Olá, Raphael! Quero entrar na lista de aviso das próximas séries.'},
-  serie:{nome:'Série dezembro 2026',abre:'2026-12-13T10:00',previa:true,pecas:[
+  cfg:{whats:'',insta:'raphael.dallanese'},
+  serie:{nome:'Série dezembro 2026',abre:'2026-12-18',pecas:[
     p('Bunka','14c28n',183,58,1860,'vend'),
     p('Bunka','14c28n',190,57,1860),
     p('Gyuto','14c28n',207,60,1940),
@@ -333,7 +327,7 @@ const SEED={
   ]},
   galeria:[
     {id:uid(),foto:'img/gyuto-14c28n.jpg',leg:'Gyuto 14c28n 225 × 55 mm, série março 2026'},
-    {id:uid(),foto:'img/gyuto-52100.jpg',leg:'Gyuto 52100 236 × 59 mm, com tratamento criogênico'},
+    {id:uid(),foto:'img/gyuto-52100.jpg',leg:'Gyuto 52100 236 × 59 mm'},
     {id:uid(),foto:'img/par-nashiji.jpg',leg:'Par com 205 mm de fio, 53 e 57 mm de altura'},
     {id:uid(),foto:'img/caixa.jpg',leg:'Cabo de jacarandá, pronta na caixa'}
   ]
@@ -347,36 +341,38 @@ const store={
 let pub=store.get(KEY)||structuredClone(SEED);
 let draft=store.get(DKEY);
 [pub,draft].forEach(o=>o&&o.serie.pecas.forEach(x=>{if(x.status==='res')x.status='disp'}));
+[pub,draft].forEach(o=>{if(o&&o.serie.nome==='Série dezembro 2026'&&/^2026-12-13/.test(o.serie.abre||''))o.serie.abre='2026-12-18'});
 let adm=false;try{adm=sessionStorage.getItem('rd-adm')==='1'}catch(e){}
 const S=()=>adm&&draft?draft:pub;
 const dirty=()=>!!draft&&JSON.stringify(draft)!==JSON.stringify(pub);
 function edit(fn){if(!draft)draft=structuredClone(pub);fn(draft);if(!store.set(DKEY,draft))toast('Sem espaço para salvar no navegador: use fotos menores.');render()}
 
-function parseLocal(s){const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):null}
-function fase(se){const d=parseLocal(se.abre);if(d&&Date.now()<d)return 'agendada';if(!se.pecas.length)return 'semdata';return se.pecas.some(x=>x.status!=='vend')?'aberta':'esgotada'}
-const fmtData=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+function parseLocal(s){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null}
+function fase(se){if(!se.pecas.length)return 'semdata';return se.pecas.some(x=>x.status!=='vend')?'aberta':'esgotada'}
+const fmtData=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+const prontas=se=>{const d=parseLocal(se.abre);if(!d)return '';const h=new Date();h.setHours(0,0,0,0);return d>h?`Prontas a partir de ${fmtData(d)}`:''};
 const specs=x=>[x.aco,(x.comp&&x.alt)?`${x.comp} × ${x.alt} mm`:''].filter(Boolean).join(' · ');
 const plural=(n,a,b)=>n+' '+(n===1?a:b);
 function wa(text){const n=(S().cfg.whats||'').replace(/\D/g,'');return `https://wa.me/${n}?text=${encodeURIComponent(text)}`}
 const msgPeca=(x,se)=>`Olá, Raphael! Tenho interesse na lâmina ${x.nome} ${x.aco} ${x.comp}x${x.alt}mm da ${se.nome}. Podemos conversar sobre o cabo?`;
 const ST={disp:'Disponível',vend:'Vendida'};
 
-/* blade drawings, in mm */
-function blade(nome,L,H){
-  const n=(nome||'').toLowerCase();
-  if(n.includes('kiritsuke'))return `M${L} 0 L${L} ${H} L${L*.3} ${H} Q${L*.08} ${H*.98} 0 ${H*.86} L${L*.33} 0Z`;
-  if(n.includes('bunka'))return `M${L} 0 L${L} ${H} L${L*.36} ${H} Q${L*.1} ${H} 0 ${H*.78} L${L*.22} 0Z`;
-  if(n.includes('fatiad')||n.includes('full tang'))return `M${L} 0 L${L} ${H} L${L*.32} ${H} Q${L*.08} ${H*.97} 0 ${H*.42} Q${L*.16} ${H*.1} ${L*.4} ${H*.04}Z`;
-  return `M${L} 0 L${L} ${H} L${L*.45} ${H} Q${L*.12} ${H} 0 ${H*.55} Q${L*.2} ${H*.16} ${L*.38} ${H*.06}Z`;
-}
-const grad=k=>`<defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8f88"/><stop offset=".45" stop-color="#c9cbc4"/><stop offset="1" stop-color="#eef0ea"/></linearGradient></defs>`;
+/* desenho vetorial (img/faca.svg) girado para o fio ficar na horizontal; coordenadas do proprio SVG */
 function medidas(){
-  const L=210,H=58,b=blade('Gyuto',L,H);
-  return `<svg viewBox="-24 -20 420 122" role="img" aria-label="Desenho de um gyuto com 210 mm de fio e 58 mm de altura no calcanhar">${grad('m')}
-   <path d="${b}" fill="url(#gm)" stroke="#5f625b" stroke-width=".8"/>
-   <rect x="${L}" y="-3" width="18" height="25" rx="3" fill="#121210"/><rect x="${L+18}" y="-3" width="122" height="25" rx="4" fill="#5a3b28"/><rect x="${L+18}" y="0" width="122" height="5" fill="#6e4a33"/>
-   <g stroke="#b9c4aa" stroke-width="1" fill="none"><path d="M0 74H${L}M0 68v12M${L} 68v12"/><path d="M${L-10} 0V${H}M${L-16} 0h12M${L-16} ${H}h12"/></g>
-   <g font-family="Instrument Sans,sans-serif" font-size="11"><text x="${L/2}" y="92" text-anchor="middle" fill="#b9c4aa">210 mm de fio</text><text x="${L-16}" y="${H/2+4}" text-anchor="end" fill="#2a2c27">58 mm</text></g></svg>`;
+  const hx=228,ey=789,tx=686.5,sy=684,c='#b9c4aa',lx=hx+14,ly=ey+26;
+  return `<svg viewBox="-8 628 712 226" role="img" aria-label="Desenho do gyuto com 225 mm de fio, do calcanhar até a ponta, e 55 mm de altura no calcanhar">
+   <g transform="rotate(-23.32 ${hx} ${ey})"><image href="img/faca.svg" x="48" y="548" width="620" height="442"/></g>
+   <path d="M${lx} ${sy}V${ey}M${lx-7} ${sy}h14M${lx-7} ${ey}h14" stroke="#161715" stroke-opacity=".7" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <g stroke="${c}" stroke-width="2.2" fill="none" stroke-linecap="round">
+    <path d="M${hx} ${ly}H${tx}M${hx} ${ly-8}v16M${tx} ${ly-8}v16"/>
+    <path d="M${hx} ${ey+4}V${ly-10}M${tx} ${ey+4}V${ly-10}" stroke-dasharray="3 4" stroke-width="1.2"/>
+    <path d="M${lx} ${sy}V${ey}M${lx-7} ${sy}h14M${lx-7} ${ey}h14"/>
+   </g>
+   <g font-family="Instrument Sans,sans-serif" font-size="22" font-weight="500">
+    <text x="${(hx+tx)/2}" y="${ly+32}" text-anchor="middle" fill="${c}">225 mm de fio</text>
+    <rect x="${hx-104}" y="${(sy+ey)/2+2}" width="86" height="32" rx="16" fill="#161715" fill-opacity=".85"/>
+    <text x="${hx-61}" y="${(sy+ey)/2+25}" text-anchor="middle" fill="${c}">55 mm</text>
+   </g></svg>`;
 }
 
 /* render */
@@ -384,41 +380,31 @@ function render(){
   const s=S(),se=s.serie,f=fase(se);
   document.body.classList.toggle('adm',adm);
   const n=k=>se.pecas.filter(x=>x.status===k).length, disp=n('disp'), tot=se.pecas.length, d=parseLocal(se.abre);
-  $('#status').innerHTML=f==='agendada'
-    ?`<div class="k"><span class="dot off"></span>${esc(se.nome)} abre ${esc(fmtData(d))}</div><div class="cd" id="cd"></div><div class="row"><a class="btn pri" href="#aviso">Quero ser avisado</a>${se.previa&&tot?'<a class="btn" href="#serie">Ver a lista</a>':''}</div>`
-    :f==='aberta'?`<div class="k"><span class="dot"></span>${esc(se.nome)} aberta</div><div class="v">${plural(disp,'lâmina disponível','lâminas disponíveis')}</div><div class="row"><a class="btn pri" href="#serie">Ver a lista</a></div>`
-    :`<div class="k"><span class="dot off"></span>${f==='esgotada'?esc(se.nome)+' esgotada':'Próxima série'}</div><div class="v">Próxima série em breve</div><div class="row"><a class="btn pri" href="#aviso">Quero ser avisado</a></div>`;
+  const pr=prontas(se);
+  $('#status').innerHTML=f==='aberta'?`<div class="v">${plural(disp,'lâmina disponível','lâminas disponíveis')}</div>${pr?`<div class="pr">${esc(pr)}</div>`:''}`
+    :`<div class="k"><span class="dot off"></span>${f==='esgotada'?'Esgotada':'Sem série aberta'}</div><div class="v">Próxima série em breve</div>`;
+  const hb=$('#heroBtn');
+  if(f==='aberta'){hb.textContent='Ver a lista';hb.href='#serie'}
+  else{hb.textContent='Ver a série';hb.href='#serie'}
   $('#serieNome').textContent=se.nome;
-  $('#serieInfo').textContent=f==='agendada'?`Prévia. A venda abre ${fmtData(d)}.`:f==='aberta'?plural(disp,'lâmina disponível','lâminas disponíveis')+'.':f==='esgotada'?'Todas as lâminas foram vendidas.':'';
-  const show=f!=='agendada'||se.previa||adm;
-  const lista=adm?se.pecas:se.pecas.filter(x=>x.status==='disp');
-  $('#grade').innerHTML=!tot?`<div class="empty" style="margin-top:20px"><h3>Nenhuma lâmina na lista</h3><p>A próxima série aparece aqui no dia do lançamento.</p><a class="btn pri" href="#aviso">Quero ser avisado</a></div>`
-   :!show?`<div class="empty" style="margin-top:20px"><h3>A lista aparece na abertura</h3><p>${esc(se.nome)} abre ${esc(fmtData(d))}.</p><a class="btn pri" href="#aviso">Quero ser avisado</a></div>`
+  const lista=adm?se.pecas:se.pecas.filter(x=>x.status==='disp'&&x.nome);
+  $('#grade').innerHTML=!tot?`<div class="empty" style="margin-top:20px"><h3>Nenhuma lâmina na lista</h3><p>A próxima série aparece aqui no dia do lançamento.</p></div>`
    :lista.map((x,i)=>{
-     const act=f==='agendada'?`<button class="btn" disabled>Abre ${d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'})}</button>`
-       :x.status==='disp'?`<a class="btn pri" href="${esc(wa(msgPeca(x,se)))}" target="_blank" rel="noopener">Tenho interesse</a>`
+     const act=x.status==='disp'?`<a class="btn pri" href="${esc(wa(msgPeca(x,se)))}" target="_blank" rel="noopener">Tenho interesse</a>`
        :`<span class="tag vend" style="justify-self:start">Vendida, fora do site</span>`;
      return `<div class="lin ${x.status}"><div><h3>${esc(x.nome)}</h3><div class="spec">${esc(specs(x))}</div></div><div class="act">${act}</div>
       <div class="adm-q"><div class="seg">${Object.keys(ST).map(k=>`<button data-s="${k}" data-id="${x.id}" aria-pressed="${x.status===k}">${ST[k]}</button>`).join('')}</div></div></div>`}).join('');
   $('#gal').innerHTML=s.galeria.map(g=>`<figure><img src="${esc(g.foto)}" alt="${esc(g.leg)}">${g.leg?`<figcaption>${esc(g.leg)}</figcaption>`:''}</figure>`).join('')||'<p class="mute">Fotos em breve.</p>';
   const c=s.cfg,num=(c.whats||'').replace(/\D/g,'');
-  $('#avisoWa').href=wa(c.lista);
-  ['#avisoIg','#rodIg'].forEach(q=>$(q).href=`https://www.instagram.com/${encodeURIComponent(c.insta)}/`);
+  ['#rodIg'].forEach(q=>$(q).href=`https://www.instagram.com/${encodeURIComponent(c.insta)}/`);
   $('#rodIg').textContent='@'+c.insta;
   $('#rodWa').textContent=num?'WhatsApp '+fmtTel(num):'';
   $('#admSt').textContent=dirty()?'Alterações não publicadas':'Tudo publicado';
   $('#btnPub').disabled=$('#btnDesc').disabled=!dirty();
-  tick();
   if($('#painel').open)renderPainel();
 }
 function fmtTel(n){const m=/^55(\d\d)(\d{4,5})(\d{4})$/.exec(n);return m?`(${m[1]}) ${m[2]}-${m[3]}`:n}
-function tick(){
-  const el=$('#cd');if(!el)return;
-  let ms=parseLocal(S().serie.abre)-Date.now();
-  if(ms<=0){render();return}
-  el.innerHTML=[[86400000,'dias'],[3600000,'horas'],[60000,'min'],[1000,'seg']].map(([v,l])=>{const q=Math.floor(ms/v);ms-=q*v;return `<div><b>${String(q).padStart(2,'0')}</b><span>${l}</span></div>`}).join('');
-}
-setInterval(tick,1000);
+
 
 /* images for the gallery */
 async function resize(file){
@@ -462,7 +448,7 @@ function novaSerie(rows,nome,abre,levar){
   edit(s=>{
     const ficam=levar?s.serie.pecas.filter(x=>x.status!=='vend'):[];
     ficam.forEach(x=>x.status='disp');
-    s.serie={nome,abre,previa:s.serie.previa,pecas:[...rows.map(r=>p(r.nome,r.aco,r.comp,r.alt,r.preco)),...ficam]};
+    s.serie={nome,abre,pecas:[...rows.map(r=>p(r.nome,r.aco,r.comp,r.alt,r.preco)),...ficam]};
   });
 }
 
@@ -485,25 +471,23 @@ function renderPainel(){
         <button class="btn pri" style="margin-top:12px" id="atual">Atualizar série atual</button></div>
       <div class="box"><b>Começar uma série nova</b><p class="mute" style="margin:6px 0 10px">A lista atual sai do site e esta entra no lugar.</p>
         <label class="f">Nome<input id="nsNome" value="Série ${esc(hoje)}"></label>
-        <label class="f" style="margin-top:8px">Abre em<input id="nsData" type="datetime-local"></label>
+        <label class="f" style="margin-top:8px">Prontas a partir de (opcional)<input id="nsData" type="date"></label>
         <label class="chk"><input type="checkbox" id="nsLevar" checked> Levar as lâminas não vendidas para a série nova</label>
         <button class="btn pri" id="nova">Criar série nova</button></div>
     </div>`:''}
     <p class="msg" id="pmsg"></p></div>`;
   } else if(tab==='pecas'){
     el.innerHTML=`<div class="pbody"><p class="mute" style="margin:0">As alterações só aparecem para o público depois de Publicar.</p>
-    ${se.pecas.map(x=>`<div class="box"><div class="pf"><input aria-label="Modelo" data-e="nome" data-id="${x.id}" value="${esc(x.nome)}"><input aria-label="Aço" data-e="aco" data-id="${x.id}" value="${esc(x.aco)}"><input aria-label="Comprimento do fio" inputmode="numeric" data-e="comp" data-id="${x.id}" value="${x.comp}"><input aria-label="Altura" inputmode="numeric" data-e="alt" data-id="${x.id}" value="${x.alt}"><input aria-label="Preço" inputmode="decimal" data-e="preco" data-id="${x.id}" value="${x.preco}"></div>
+    ${se.pecas.map(x=>`<div class="box"><div class="pf"><label>Modelo<input data-e="nome" data-id="${x.id}" value="${esc(x.nome)}" placeholder="ex.: Gyuto"></label><label>Aço<select data-e="aco" data-id="${x.id}">${[...new Set(['14c28n','52100',x.aco].filter(Boolean))].map(a=>`<option value="${esc(a)}"${a===x.aco?' selected':''}>${esc(a)}</option>`).join('')}</select></label><label>Comprimento (mm)<input inputmode="numeric" data-e="comp" data-id="${x.id}" value="${x.comp||''}" placeholder="ex.: 210"></label><label>Altura (mm)<input inputmode="numeric" data-e="alt" data-id="${x.id}" value="${x.alt||''}" placeholder="ex.: 58"></label><label>Valor (R$)<input inputmode="decimal" data-e="preco" data-id="${x.id}" value="${x.preco||''}" placeholder="ex.: 1940"></label></div>
       <div class="pacts"><div class="seg">${Object.keys(ST).map(k=>`<button data-s="${k}" data-id="${x.id}" aria-pressed="${x.status===k}">${ST[k]}</button>`).join('')}</div>
       <button class="btn mini" data-mv="-1" data-id="${x.id}" aria-label="Subir">↑</button><button class="btn mini" data-mv="1" data-id="${x.id}" aria-label="Descer">↓</button>
       <button class="btn mini" data-rm="${x.id}">Excluir</button></div></div>`).join('')||'<p class="mute">Nenhuma lâmina. Use “Colar lista”.</p>'}
     <button class="btn" id="addP" style="justify-self:start">+ Adicionar lâmina</button></div>`;
   } else if(tab==='serie'){
     el.innerHTML=`<div class="pbody"><label class="f">Nome da série<input id="sNome" value="${esc(se.nome)}"></label>
-    <label class="f">Abre em (dia e hora)<input id="sData" type="datetime-local" value="${esc(se.abre)}"></label>
-    <p class="note" style="margin:0">Antes desse horário o site mostra a contagem regressiva. Na hora marcada, a lista abre sozinha.</p>
-    <label class="chk"><input type="checkbox" id="sPrev" ${se.previa?'checked':''}> Mostrar a lista antes de abrir, sem botão de compra</label>
-    <p class="mute" style="margin:0">Situação agora: <b>${{agendada:'agendada',aberta:'aberta',esgotada:'esgotada',semdata:'sem lâminas'}[fase(se)]}</b></p>
-    <div class="row"><button class="btn" id="abrirJa">Abrir agora</button><button class="btn" id="encerrar">Encerrar série e esperar a próxima</button></div></div>`;
+    <label class="f">Prontas a partir de<input id="sData" type="date" value="${esc((se.abre||'').slice(0,10))}"></label>
+    <p class="note" style="margin:0">Aparece no site como “Prontas a partir de …” até esse dia. Deixe vazio se não quiser mostrar.</p>
+    <div class="row"><button class="btn" id="encerrar">Encerrar série e esperar a próxima</button></div></div>`;
   } else if(tab==='gal'){
     el.innerHTML=`<div class="pbody"><p class="mute" style="margin:0">Fotos de facas prontas, para o comprador ver combinações de lâmina e cabo.</p>
     <label class="btn sage" style="justify-self:start">+ Adicionar fotos<input type="file" accept="image/*" multiple hidden id="gUp"></label>
@@ -513,8 +497,7 @@ function renderPainel(){
     const c=s.cfg;
     el.innerHTML=`<div class="pbody"><label class="f">WhatsApp com DDD<input id="cW" inputmode="tel" placeholder="(12) 99999-0000" value="${esc(fmtTel((c.whats||'').replace(/\D/g,'')))}"></label>
     <p class="note" style="margin:0">Sem número, o botão abre o WhatsApp e a pessoa escolhe o contato.</p>
-    <label class="f">Instagram<input id="cI" value="${esc(c.insta)}"></label>
-    <label class="f">Mensagem do “Avise-me”<input id="cL" value="${esc(c.lista)}"></label></div>`;
+    <label class="f">Instagram<input id="cI" value="${esc(c.insta)}"></label></div>`;
   }
 }
 
@@ -539,10 +522,9 @@ document.addEventListener('click',e=>{
     case 'btnSair':adm=false;try{sessionStorage.removeItem('rd-adm')}catch(e){}render();break;
     case 'ler':colado=$('#ta').value;parsed=colado.split(/\n/).map(parseLinha).filter(Boolean);renderPainel();break;
     case 'atual':aplicarAtual(parsed.filter(x=>x.ok));parsed=null;colado='';tab='pecas';renderPainel();toast('Série atualizada. Confira e publique.');break;
-    case 'nova':{const n=$('#nsNome').value.trim(),a=$('#nsData').value;if(!n||!a){$('#pmsg').textContent='Preencha o nome e o dia de abertura.';break}novaSerie(parsed.filter(x=>x.ok),n,a,$('#nsLevar').checked);parsed=null;colado='';tab='pecas';renderPainel();toast('Série nova criada. Confira e publique.');break}
-    case 'addP':edit(s=>s.serie.pecas.push(p('Gyuto','14c28n',210,55,0)));break;
-    case 'abrirJa':edit(s=>{s.serie.abre=agora()});break;
-    case 'encerrar':edit(s=>{s.serie={nome:'Próxima série',abre:'',previa:s.serie.previa,pecas:[]}});tab='serie';toast('Série encerrada. Defina o nome e a data da próxima.');break;
+    case 'nova':{const n=$('#nsNome').value.trim(),a=$('#nsData').value;if(!n){$('#pmsg').textContent='Preencha o nome da série.';break}novaSerie(parsed.filter(x=>x.ok),n,a,$('#nsLevar').checked);parsed=null;colado='';tab='pecas';renderPainel();toast('Série nova criada. Confira e publique.');break}
+    case 'addP':{edit(s=>s.serie.pecas.push(p('','14c28n',0,0,0)));const ns=document.querySelectorAll('#pcont [data-e=nome]'),n=ns[ns.length-1];if(n){n.scrollIntoView({block:'center'});n.focus()}break}
+    case 'encerrar':edit(s=>{s.serie={nome:'Próxima série',abre:'',pecas:[]}});tab='serie';toast('Série encerrada. Defina o nome e a data da próxima.');break;
   }
 });
 document.addEventListener('change',e=>{
@@ -550,9 +532,8 @@ document.addEventListener('change',e=>{
   if(t.id==='gUp'){upload([...t.files]);t.value='';return}
   if(d.e){edit(s=>{const x=s.serie.pecas.find(y=>y.id===d.id);x[d.e]=['comp','alt','preco'].includes(d.e)?(+String(t.value).replace(/\./g,'').replace(',','.')||0):t.value.trim()});return}
   if(d.gl){edit(s=>{s.galeria.find(g=>g.id===d.gl).leg=t.value.trim()});return}
-  const cfg={sNome:['serie','nome'],sData:['serie','abre'],cI:['cfg','insta'],cL:['cfg','lista']}[t.id];
+  const cfg={sNome:['serie','nome'],sData:['serie','abre'],cI:['cfg','insta']}[t.id];
   if(cfg){edit(s=>{s[cfg[0]][cfg[1]]=t.value.trim()});return}
-  if(t.id==='sPrev')edit(s=>{s.serie.previa=t.checked});
   if(t.id==='cW')edit(s=>{let n=t.value.replace(/\D/g,'');if(n&&!n.startsWith('55'))n='55'+n;s.cfg.whats=n});
 });
 $('#loginF').addEventListener('submit',e=>{e.preventDefault();
